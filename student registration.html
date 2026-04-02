@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nziza Cleb">
+    <title>Student Registration System | Nziza Cleb</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --bg-color: #f4f7f6;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); margin: 0; padding: 20px; }
+        
+        .registration-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        header { text-align: center; border-bottom: 2px solid var(--secondary-color); margin-bottom: 30px; padding-bottom: 20px; }
+        header h1 { color: var(--primary-color); margin: 0; }
+        header p { color: #666; font-style: italic; }
+
+        .form-section { margin-bottom: 30px; }
+        .section-title {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-left: 5px solid var(--secondary-color);
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i { margin-right: 10px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        
+        .input-group { display: flex; flex-direction: column; }
+        label { margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #444; }
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: var(--secondary-color); outline: none; }
+
+        .btn-container { display: flex; gap: 15px; margin-top: 30px; }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit { background: var(--success-color); color: white; }
+        .btn-submit:hover { background: #219150; }
+        .btn-print { background: var(--primary-color); color: white; }
+
+        footer { text-align: center; margin-top: 40px; color: #7f8c8d; font-size: 0.9rem; border-top: 1px solid #ddd; padding-top: 20px; }
+        .dev-credit { color: var(--secondary-color); font-weight: bold; }
+
+        @media print { .btn-container, footer { display: none; } }
+    </style>
+</head>
+<body>
+
+<div class="registration-container">
+    <header>
+        <h1>Student Admission Form</h1>
+        <p>Official Enrollment Portal - Academic Year 2026</p>
+    </header>
+
+    <form id="studentForm">
+        <div class="form-section">
+            <div class="section-title"><i class="fas fa-user"></i> Personal Information</div>
+            <div class="grid">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" placeholder="e.g. Jean" required>
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" placeholder="e.g. Mugabo" required>
+                </div>
+                <div class="input-group">
+                    <label>Date of Birth</label>
+                    <input type="date" required>
+                </div>
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select required>
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> Academic Details</div>
+            <div class="grid">
+                <div class="input-group">
+                    <label>Level / Class</label>
+                    <select required>
+                        <option value="">Select Level</option>
+                        <option value="P1-P6">Primary (P1-P6)</option>
+                        <option value="S1-S3">O-Level (S1-S3)</option>
+                        <option value="S4-S6">A-Level (S4-S6)</option>
+                        <option value="TVET">TVET / Vocational</option>
+                        <option value="University">University</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Previous School</label>
+                    <input type="text" placeholder="School Name">
+                </div>
+                <div class="input-group">
+                    <label>Student ID / National ID (if any)</label>
+                    <input type="text" placeholder="1 1990 ...">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="section-title"><i class="fas fa-address-book"></i> Guardian & Contact Info</div>
+            <div class="grid">
+                <div class="input-group">
+                    <label>Guardian Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number (WhatsApp preferred)</label>
+                    <input type="tel" placeholder="+250 78..." required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="student@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Home Address (District/Sector)</label>
+                    <input type="text" placeholder="e.g. Gasabo, Kimironko" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="submit" class="btn btn-submit">Register Student</button>
+            <button type="button" class="btn btn-print" onclick="window.print()">Print Form</button>
+        </div>
+    </form>
+
+    <footer>
+        <p>System developed by <span class="dev-credit">Nziza Cleb</span></p>
+        <p>&copy; 2026 Student Management Portal | Rwanda</p>
+    </footer>
+</div>
+
+<script>
+    document.getElementById('studentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Success! Student registration has been captured by Nziza Cleb\'s System.');
+        // In a real app, you would send this data to a database here.
+    });
+</script>
+
+</body>
+</html>
